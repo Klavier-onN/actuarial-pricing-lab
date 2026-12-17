@@ -1,0 +1,8 @@
+[project]
+name = "actuarial-pricing-lab"
+version = "0.1.0"
+requires-python = ">=3.12,<3.14"
+dependencies = ["duckdb","numpy","pandas<3","scipy","statsmodels","scikit-learn","catboost","streamlit","plotly","pytest","ruff","threadpoolctl"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
