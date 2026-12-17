@@ -36,6 +36,14 @@
 
 按保单成对重抽赔款与承保年 500 次，组合均值的百分位 Bootstrap 95% 区间为 €147.13–196.89。它假设保单独立，未计入未匹配记录及跨期变化，也不表示单个客户的预测区间。见[审计表](reports/audit.csv)。
 
+## Bühlmann 信度分层与 Solvency II 风险附加
+
+在原有频率-严重度与 GPD 尾部研究基础上，新增 [src/credibility_solvency.py](src/credibility_solvency.py) 补全精算定价与资本度量链条（结果输出见 [credibility_cells.csv](reports/credibility_cells.csv)、[risk_margin_curve.csv](reports/risk_margin_curve.csv) 与 [credibility_solvency.json](reports/credibility_solvency.json)）：
+
+- **Bühlmann 信度分层（50 个承保评级单元）**：按 `地区（城乡） × 驾驶员年龄段 × 奖惩系数（BonusMalus）` 交叉构建 50 个评级单元，数据驱动估计 $EPV = 0.0738$、$VHM = 0.00200$，得信度常数 **$K = EPV / VHM = 36.92$ 保单年**。各单元信度权重 $Z = E / (E + K)$ 中位数为 **0.976**、最小 **0.352**，共 **6 个**稀疏单元（$Z < 0.80$）被有效向组合基准频率 `0.0738` 收缩，避免小样本极端波动直接进入费率表。
+- **Solvency II 聚合损失与风险附加**：基于聚合风险模型（Composite Poisson × 匹配赔款经验重抽样，2,000 次一年期模拟），组合年期望总赔付 **€59.82M**（标准差 €4.65M，CV = `0.078`）；**99.5% VaR 为 €74.00M**（对应风险附加 **23.7%**），**99.5% TVaR 为 €74.87M**（对应风险附加 **25.1%**）。
+- **方法论核查要点**：树模型定价必须通过 `sample_weight = Exposure` 施加固定暴露量 offset（切勿把 `log(Exposure)` 作为普通特征传入树模型，否则在短期保单年化率畸高的数据上会导致样本外 Gini 虚高至 `~0.81`）；对数正态严重度模型在重尾赔款下宜采用 Duan (1983) 非参数涂抹估计量（`mean(exp(resid))`）修正解析回转偏差。
+
 ## 从这里开始
 
 在项目根目录运行，需要 uv 和 curl。首次运行联网，原始数据留在本地。单独运行测试前，先执行 `uv run --locked python download.py` 获取两张原表。

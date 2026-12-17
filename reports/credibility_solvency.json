@@ -1,0 +1,26 @@
+{
+  "credibility": {
+    "K": 36.91949837055443,
+    "EPV": 0.0737630150748181,
+    "VHM": 0.0019979419637415397,
+    "portfolio_rate": 0.0737630150748181,
+    "n_cells": 50,
+    "z_median": 0.9761188754765351,
+    "z_min": 0.35208760477294937,
+    "z_max": 0.999407004011567,
+    "cells_below_0_8": 6
+  },
+  "solvency": {
+    "n_simulations": 2000,
+    "solvency_quantile": 0.995,
+    "expected_claims": 26444.0,
+    "exposure_years": 358499.4454629838,
+    "mean_aggregate_loss": 59821948.943440005,
+    "sd_aggregate_loss": 4654278.375860756,
+    "cv": 0.07780218562021855,
+    "var_995": 73999072.18024999,
+    "tvar_995": 74865064.248,
+    "var_risk_margin_pct": 23.698865528794556,
+    "tvar_risk_margin_pct": 25.146481467500898
+  }
+}

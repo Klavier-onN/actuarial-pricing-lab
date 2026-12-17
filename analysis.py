@@ -14,6 +14,7 @@ from sklearn.model_selection import KFold
 from threadpoolctl import threadpool_limits
 
 from download import prepare
+from src.credibility_solvency import run_actuarial_extensions
 
 OUT = Path("reports")
 SEED = 2026
@@ -259,6 +260,9 @@ def main():
     profile["severity"] = profile.amount / profile.paid
     profile["annual_cost"] = profile.amount / profile.years
     profile.to_csv(OUT / "profile.csv")
+    ext = run_actuarial_extensions(df, loss, OUT, seed=SEED)
+    print("Credibility:", ext["credibility"])
+    print("Solvency:", ext["solvency"])
 
 
 if __name__ == "__main__":
