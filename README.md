@@ -2,7 +2,7 @@
 
 **如果去掉大额赔款，风险会被低估多少？** 在 678,013 张真实保单上，按单笔赔款第 99 百分位封顶，平均每承保年赔付从 €167.11 降至 €115.75，减少 30.7%。只有 265 笔赔款超出阈值，超额部分却占总赔付约三成。清洗大额数据前，应该先确认它是错误记录还是承保范围内的真实损失。
 
-[离线交互图](reports/dashboard.html) 下载后用浏览器打开。也可启动 Streamlit 查看年龄分组、不同模型校准曲线和 SHAP 排名。
+[在线交互看板](https://klavier-onn.github.io/actuarial-pricing-lab/reports/dashboard.html) 可直接浏览器查看（亦可下载 [reports/dashboard.html](reports/dashboard.html) 离线打开）。也可启动 Streamlit 查看年龄分组、不同模型校准曲线和 SHAP 排名。
 
 ## 从原始数据到可核对的金额
 
